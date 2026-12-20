@@ -10,9 +10,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
  protected override void OnModelCreating(ModelBuilder b)
  {
   base.OnModelCreating(b);
-  b.Entity<Appointment>().HasOne(a => a.Client).WithMany(x => x.Appointments).HasForeignKey(a => a.ClientId);
-  b.Entity<Appointment>().HasOne(a => a.Master).WithMany(x => x.Appointments).HasForeignKey(a => a.MasterId);
-  b.Entity<Appointment>().HasOne(a => a.Service).WithMany(x => x.Appointments).HasForeignKey(a => a.ServiceId);
+  b.Entity<Appointment>().HasOne(a => a.Client).WithMany(x => x.Appointments).HasForeignKey(a => a.ClientId).OnDelete(DeleteBehavior.Restrict);
+  b.Entity<Appointment>().HasOne(a => a.Master).WithMany(x => x.Appointments).HasForeignKey(a => a.MasterId).OnDelete(DeleteBehavior.Restrict);
+  b.Entity<Appointment>().HasOne(a => a.Service).WithMany(x => x.Appointments).HasForeignKey(a => a.ServiceId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Client>().HasData(
    new Client { Id = 1, Name = "Анна", Phone = "0000000001" },
    new Client { Id = 2, Name = "Мария", Phone = "0000000002" },
